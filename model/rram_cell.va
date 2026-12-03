@@ -1,0 +1,48 @@
+//==================================================
+// RRAM Verilog-A Model
+// State = 0 -> HRS (RESET)
+// State = 1 -> LRS (SET)
+//==================================================
+
+`include "constants.vams"
+`include "disciplines.vams"
+
+module RRAM_Cell(TE,BE);
+
+inout TE, BE;
+electrical TE, BE;
+
+// Resistance values
+parameter real rl = 100;       // LRS resistance
+parameter real rh = 13000;     // HRS resistance
+
+// Switching voltages
+parameter real vl = -1;        // RESET threshold
+parameter real vh = 1.4;       // SET threshold
+
+// Initial state: 0=HRS, 1=LRS
+parameter real init_state = 0;
+
+real state = init_state;
+
+//----------------------------------
+// State switching logic
+//----------------------------------
+analog begin
+    if (V(TE,BE) < vl)
+        state = 0;          // RESET -> HRS
+    else if (V(TE,BE) >= vh)
+        state = 1;          // SET -> LRS
+end
+
+//----------------------------------
+// Current conduction (Ohm's law)
+//----------------------------------
+analog begin
+    if(state == 0)
+        I(TE,BE) <+ V(TE,BE)/rh;    // HRS current
+    else
+        I(TE,BE) <+ V(TE,BE)/rl;    // LRS current
+end
+
+endmodule
