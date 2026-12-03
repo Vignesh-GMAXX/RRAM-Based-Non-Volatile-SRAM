@@ -2,7 +2,7 @@
 
 An SRAM cell that keeps its bit with the power off. In the **6T2R** cell, two resistive RAM (RRAM) devices take the place of the pull-up PMOS transistors of a standard 6T cell, so the bit is also held as a pair of resistances and comes back when power returns. Built in **180 nm CMOS at 1.8 V** in Cadence Virtuoso and Spectre, with a bipolar RRAM model written in Verilog-A, and compared with the 6T, 8T1R and 10T1R cells for stability.
 
-EE 658 Memory Device Technology and Applications, IIT Gandhinagar, April 2026 · Team: Govindu Vignesh, Arjun AV, G Raviteja · Portfolio page: <https://vignesh-gmaxx.github.io/#rram>
+EE 658 Memory Device Technologies and Applications, IIT Gandhinagar, April 2026 · Team: Govindu Vignesh, Arjun AV, G Raviteja · Portfolio page: <https://vignesh-gmaxx.github.io/#rram>
 
 <p align="center"><img src="figures/6t2r-store-restore.webp" alt="Spectre waveforms of the 6T2R cell: store, read, power down and restore"></p>
 
